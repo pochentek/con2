@@ -1,0 +1,15 @@
+start: declaration*
+declaration: "let" NAME "=" value ";"
+?value: NUMBER -> number
+      | "{" [value ("," value)*] "}" -> array
+      | ".[" expression "]."
+?operand: value | NAME -> reference
+?expression: "+" operand operand -> add
+           | "min" operand operand -> minimum
+           | "abs" operand -> absolute
+           | NAME -> reference
+NAME: /[a-z]+/
+NUMBER: /\d+/
+%import common.WS
+%ignore WS
+%ignore /\*[^\n]*/
