@@ -1,5 +1,5 @@
 start: declaration*
-declaration: "let" NAME "=" value ";"
+declaration: _LET NAME "=" value ";"
 ?value: NUMBER -> number
       | "{" [value ("," value)*] "}" -> array
       | ".[" expression "]."
@@ -8,6 +8,7 @@ declaration: "let" NAME "=" value ";"
            | "min" operand operand -> minimum
            | "abs" operand -> absolute
            | NAME -> reference
+_LET: /let(?![a-z])/
 NAME: /[a-z]+/
 NUMBER: /\d+/
 %import common.WS
